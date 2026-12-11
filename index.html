@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berfikir — Mengurai Topik Belajar</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">Berfikir<span>.</span></a>
+      <nav>
+        <a href="#topik">Topik</a>
+        <a href="#latihan">Uji Paham</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge">Ruang Belajar &amp; Mengurai Konsep</span>
+      <h1>Memahami hal rumit dengan langkah yang sederhana.</h1>
+      <p>
+        Selamat datang di <strong>Berfikir</strong>. Tempat merangkum materi dasar,
+        membedah konsep lewat contoh nyata, dan menguji pemahaman tanpa terburu-buru.
+      </p>
+      <a href="#topik" class="btn-primary">Mulai Jelajahi Topik</a>
+    </section>
+
+    <!-- Daftar Topik -->
+    <section id="topik">
+      <div class="section-header">
+        <h2>Topik Pilihan</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="semua">Semua</button>
+          <button class="filter-btn" data-filter="sains">Sains</button>
+          <button class="filter-btn" data-filter="logika">Logika &amp; Data</button>
+          <button class="filter-btn" data-filter="literasi">Literasi</button>
+        </div>
+      </div>
+
+      <div class="grid" id="topic-grid">
+        <article class="card" data-category="sains">
+          <div>
+            <div class="card-tag">Sains Dasar</div>
+            <h3>Mengenal Urutan Planet di Tata Surya</h3>
+            <p>Memahami ciri utama setiap planet dan perbedaan planet dalam serta planet luar.</p>
+          </div>
+          <a href="#" class="card-link">Baca materi &rarr;</a>
+        </article>
+
+        <article class="card" data-category="logika">
+          <div>
+            <div class="card-tag">Logika &amp; Data</div>
+            <h3>Cara Mudah Membaca Diagram Batang</h3>
+            <p>Langkah cepat membandingkan data tertinggi, terendah, dan selisih antar kategori.</p>
+          </div>
+          <a href="#" class="card-link">Baca materi &rarr;</a>
+        </article>
+
+        <article class="card" data-category="literasi">
+          <div>
+            <div class="card-tag">Literasi</div>
+            <h3>Menemukan Ide Pokok dalam Paragraf</h3>
+            <p>Trik sederhana membedakan kalimat utama dan kalimat penjelas saat membaca teks.</p>
+          </div>
+          <a href="#" class="card-link">Baca materi &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Latihan Interaktif Mini -->
+    <section id="latihan">
+      <div class="quiz-box">
+        <h2>Coba Uji Pemahaman Singkat</h2>
+        <p class="quiz-subtitle">Contoh fitur latihan interaktif ringan di halaman utama.</p>
+        <p class="quiz-question">1. Planet manakah yang letaknya paling dekat dengan Matahari?</p>
+        <div class="options">
+          <button class="option-btn" onclick="cekJawaban(this, false)">A. Venus</button>
+          <button class="option-btn" onclick="cekJawaban(this, true)">B. Merkurius</button>
+          <button class="option-btn" onclick="cekJawaban(this, false)">C. Mars</button>
+        </div>
+        <div id="quiz-feedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- Tentang -->
+    <section id="tentang">
+      <div class="about-box">
+        <strong class="about-title">Tentang Berfikir</strong>
+        <p class="about-desc">
+          Web ini dibuat sebagai catatan belajar terbuka untuk mengurai topik-topik dasar
+          menjadi bacaan ringkas yang nyaman dipelajari siapa saja.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Berfikir. Dibuat dengan penuh rasa ingin tahu.
+    </div>
+  </footer>
+
+  <script>
+    // Fitur Filter Kategori Topik
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-filter');
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (selected === 'semua' || category === selected) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Fitur Cek Jawaban Latihan Mini
+    function cekJawaban(button, isCorrect) {
+      const feedback = document.getElementById('quiz-feedback');
+      if (isCorrect) {
+        feedback.className = 'feedback correct';
+        feedback.textContent = 'Tepat! Merkurius adalah planet pertama yang paling dekat dengan Matahari.';
+      } else {
+        feedback.className = 'feedback wrong';
+        feedback.textContent = 'Belum tepat. Coba perhatikan kembali urutan planet mulai dari yang paling dekat dengan Matahari.';
+      }
+    }
+  </script>
+</body>
+</html>
